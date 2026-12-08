@@ -1,46 +1,73 @@
-# LeetCode Hot 100 · Java 面试复习
+# LeetCode Hot 100 · Java 练习仓库
 
-按 12 个专题覆盖官方热题 100。每题包含识别线索、解题思路、时间与额外空间复杂度、输入输出示例，以及带 `main` 的 Java 题解。
+在 VS Code 打开整个仓库，从下面的索引选择题目。每题是一个 `P题号.java`，文件顶部有力扣原文链接、短摘、题意、官方示例和推理空栏。完整题干、约束和配图见每题的力扣链接。
 
 [四周复习计划](PLAN.md) · [力扣官方题单](https://leetcode.cn/studyplan/top-100-liked/)
 
-## 专题目录
+## 每道题怎么练
 
-| 专题 | 题数 | 复习重点 |
-| --- | ---: | --- |
-| [数组与双指针](topics/arrays.md) | 21 | 先看数据是否有序、是否要求原地修改，再判断用哈希、前缀量、写指针还是从两端收缩。 |
-| [滑动窗口](topics/window.md) | 4 | 连续片段是入口。固定长度看频次或单调队列，可变长度要说清何时扩张和收缩。 |
-| [栈](topics/stack.md) | 5 | 嵌套关系用普通栈，找最近的更大或更小元素用单调栈。说清每次弹出时能结算什么。 |
-| [链表](topics/linked.md) | 12 | 先画出会变动的 next 指针，明确要保留的后继、区间前驱和新头。 |
-| [二叉树](topics/tree.md) | 15 | 先确定遍历顺序和每个节点需要返回的信息。树高 h 与最大层宽 w 对应不同的空间成本。 |
-| [图](topics/graph.md) | 4 | 网格连通和扩散先确定入队标记，依赖问题维护入度，前缀查询可把字符串组织成 Trie。 |
-| [回溯](topics/backtrack.md) | 8 | 明确路径代表什么、何时产出、从哪里选下一项，以及递归返回后要恢复哪些状态。 |
-| [二分](topics/binary.md) | 6 | 写循环前先确定答案所在区间、哪一侧能被排除，以及等号属于哪一侧。 |
-| [堆与队列](topics/heap.md) | 3 | Top K 可维护堆顶阈值或按频次分桶。流式中位数需要同时维护两半的排序边界。 |
-| [动态规划](topics/dp.md) | 16 | 先给状态一句完整定义，再写转移、初值和遍历方向。压缩空间时保住仍需读取的旧状态。 |
-| [贪心](topics/greedy.md) | 4 | 给出每一步维护的最远边界、历史最小值或可安全切分的位置，并解释为何当前决策可行。 |
-| [分治](topics/divide.md) | 2 | 两题都先解决有序子块再做归并。分别练习自底向上和递归划分。 |
+1. 打开力扣题干，自己写下输入、目标和关键约束。认出常见模式时，补一句题干里的什么条件让你想到它。
+2. 一时想不到做法就写出暴力解，找出实际重复计算或不必要的搜索，再考虑拆子问题、复用已有结果、缩小范围或证明局部选择成立。
+3. 手推 2 至 3 步，把中间状态写出来。先列实现框架，再填方法体，最后记录复杂度和容易漏的边界。
 
-## 在 VS Code 里刷题
+## 在 VS Code 运行
 
-1. 用 VS Code 打开整个 `leetcode-hot100-review` 文件夹，安装扩展 **Extension Pack for Java**。本仓库用 JDK 17 验证，只用 Java 标准库。
-2. 从专题打开题解，点击 `main` 上方的 **Run** 或 **Debug**。每题的示例输入写在 `main` 里，改这里即可试新用例。
-3. 也可以在仓库根目录直接运行单个源文件。
+安装 **Extension Pack for Java**，本仓库使用 JDK 17。题目方法保留力扣签名，方法体留给你填写。写完后点 `main` 上方的 **Run**，也可以在仓库根目录直接运行源文件。
 
 ```sh
-java src/arrays/p0001/Solution.java
+java src/arrays/P0001.java
 ```
 
-要一次编译全部题解，可以在仓库根目录运行以下命令。
+`main` 里的本地示例可以按需修改。待填方法抛出的异常会提示你先完成题目方法。
 
-```sh
-mkdir -p bin
-find src -name '*.java' -print0 | xargs -0 javac --release 17 -encoding UTF-8 -d bin
-java -cp bin arrays.p0001.Solution
-```
+提交时把普通题写好的方法和辅助方法粘到力扣的 `Solution` 类中。设计题复制同文件中的对应设计类。示例 `main` 和本地节点类型供本地练习使用。
 
-## 提交到力扣
+## 题目索引
 
-普通题使用 `Solution`，设计题使用对应的类名和构造方法。复制所需的 `import` 和类中算法实现，保留算法调用的私有辅助方法。去掉 `package`、`main` 和本地示例构造方法。链表、二叉树和随机链表的节点定义由力扣提供。
+### 数组与双指针（21 题）
 
-额外空间按题解运行所需的工作空间计算，包含递归栈，排除返回结果与 `main` 构造示例的空间。集合类的复杂度按常见哈希条件估算。输入有多种合法答案时，文档给出本实现的一种输出。
+[1. 两数之和](src/arrays/P0001.java)、[49. 字母异位词分组](src/arrays/P0049.java)、[128. 最长连续序列](src/arrays/P0128.java)、[283. 移动零](src/arrays/P0283.java)、[11. 盛最多水的容器](src/arrays/P0011.java)、[15. 三数之和](src/arrays/P0015.java)、[42. 接雨水](src/arrays/P0042.java)、[560. 和为 K 的子数组](src/arrays/P0560.java)、[56. 合并区间](src/arrays/P0056.java)、[189. 轮转数组](src/arrays/P0189.java)、[238. 除了自身以外数组的乘积](src/arrays/P0238.java)、[41. 缺失的第一个正数](src/arrays/P0041.java)、[73. 矩阵置零](src/arrays/P0073.java)、[54. 螺旋矩阵](src/arrays/P0054.java)、[48. 旋转图像](src/arrays/P0048.java)、[240. 搜索二维矩阵 II](src/arrays/P0240.java)、[136. 只出现一次的数字](src/arrays/P0136.java)、[169. 多数元素](src/arrays/P0169.java)、[75. 颜色分类](src/arrays/P0075.java)、[31. 下一个排列](src/arrays/P0031.java)、[287. 寻找重复数](src/arrays/P0287.java)
+
+### 滑动窗口（4 题）
+
+[3. 无重复字符的最长子串](src/window/P0003.java)、[438. 找到字符串中所有字母异位词](src/window/P0438.java)、[239. 滑动窗口最大值](src/window/P0239.java)、[76. 最小覆盖子串](src/window/P0076.java)
+
+### 栈（5 题）
+
+[20. 有效的括号](src/stack/P0020.java)、[155. 最小栈](src/stack/P0155.java)、[394. 字符串解码](src/stack/P0394.java)、[739. 每日温度](src/stack/P0739.java)、[84. 柱状图中最大的矩形](src/stack/P0084.java)
+
+### 链表（12 题）
+
+[160. 相交链表](src/linked/P0160.java)、[206. 反转链表](src/linked/P0206.java)、[234. 回文链表](src/linked/P0234.java)、[141. 环形链表](src/linked/P0141.java)、[142. 环形链表 II](src/linked/P0142.java)、[21. 合并两个有序链表](src/linked/P0021.java)、[2. 两数相加](src/linked/P0002.java)、[19. 删除链表的倒数第 N 个结点](src/linked/P0019.java)、[24. 两两交换链表中的节点](src/linked/P0024.java)、[25. K 个一组翻转链表](src/linked/P0025.java)、[138. 随机链表的复制](src/linked/P0138.java)、[146. LRU 缓存](src/linked/P0146.java)
+
+### 二叉树（15 题）
+
+[94. 二叉树的中序遍历](src/tree/P0094.java)、[104. 二叉树的最大深度](src/tree/P0104.java)、[226. 翻转二叉树](src/tree/P0226.java)、[101. 对称二叉树](src/tree/P0101.java)、[543. 二叉树的直径](src/tree/P0543.java)、[102. 二叉树的层序遍历](src/tree/P0102.java)、[108. 将有序数组转换为二叉搜索树](src/tree/P0108.java)、[98. 验证二叉搜索树](src/tree/P0098.java)、[230. 二叉搜索树中第 K 小的元素](src/tree/P0230.java)、[199. 二叉树的右视图](src/tree/P0199.java)、[114. 二叉树展开为链表](src/tree/P0114.java)、[105. 从前序与中序遍历序列构造二叉树](src/tree/P0105.java)、[437. 路径总和 III](src/tree/P0437.java)、[236. 二叉树的最近公共祖先](src/tree/P0236.java)、[124. 二叉树中的最大路径和](src/tree/P0124.java)
+
+### 图（4 题）
+
+[200. 岛屿数量](src/graph/P0200.java)、[994. 腐烂的橘子](src/graph/P0994.java)、[207. 课程表](src/graph/P0207.java)、[208. 实现 Trie (前缀树)](src/graph/P0208.java)
+
+### 回溯（8 题）
+
+[46. 全排列](src/backtrack/P0046.java)、[78. 子集](src/backtrack/P0078.java)、[17. 电话号码的字母组合](src/backtrack/P0017.java)、[39. 组合总和](src/backtrack/P0039.java)、[22. 括号生成](src/backtrack/P0022.java)、[79. 单词搜索](src/backtrack/P0079.java)、[131. 分割回文串](src/backtrack/P0131.java)、[51. N 皇后](src/backtrack/P0051.java)
+
+### 二分（6 题）
+
+[35. 搜索插入位置](src/binary/P0035.java)、[74. 搜索二维矩阵](src/binary/P0074.java)、[34. 在排序数组中查找元素的第一个和最后一个位置](src/binary/P0034.java)、[33. 搜索旋转排序数组](src/binary/P0033.java)、[153. 寻找旋转排序数组中的最小值](src/binary/P0153.java)、[4. 寻找两个正序数组的中位数](src/binary/P0004.java)
+
+### 堆与队列（3 题）
+
+[215. 数组中的第K个最大元素](src/heap/P0215.java)、[347. 前 K 个高频元素](src/heap/P0347.java)、[295. 数据流的中位数](src/heap/P0295.java)
+
+### 动态规划（16 题）
+
+[53. 最大子数组和](src/dp/P0053.java)、[70. 爬楼梯](src/dp/P0070.java)、[118. 杨辉三角](src/dp/P0118.java)、[198. 打家劫舍](src/dp/P0198.java)、[279. 完全平方数](src/dp/P0279.java)、[322. 零钱兑换](src/dp/P0322.java)、[139. 单词拆分](src/dp/P0139.java)、[300. 最长递增子序列](src/dp/P0300.java)、[152. 乘积最大子数组](src/dp/P0152.java)、[416. 分割等和子集](src/dp/P0416.java)、[32. 最长有效括号](src/dp/P0032.java)、[62. 不同路径](src/dp/P0062.java)、[64. 最小路径和](src/dp/P0064.java)、[5. 最长回文子串](src/dp/P0005.java)、[1143. 最长公共子序列](src/dp/P1143.java)、[72. 编辑距离](src/dp/P0072.java)
+
+### 贪心（4 题）
+
+[121. 买卖股票的最佳时机](src/greedy/P0121.java)、[55. 跳跃游戏](src/greedy/P0055.java)、[45. 跳跃游戏 II](src/greedy/P0045.java)、[763. 划分字母区间](src/greedy/P0763.java)
+
+### 分治（2 题）
+
+[148. 排序链表](src/divide/P0148.java)、[23. 合并 K 个升序链表](src/divide/P0023.java)
